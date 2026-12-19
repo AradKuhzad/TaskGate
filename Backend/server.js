@@ -1,9 +1,11 @@
 import { db } from "../Database/database.js";
 import express from "express";
+import crypto from "node:crypto";
+import { promisify } from "node:util";
 
 const app = express();
 app.use(express.json());
-const scrypt = 
+const scrypt =
 
 
 
