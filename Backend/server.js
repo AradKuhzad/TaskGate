@@ -5,7 +5,9 @@ import { promisify } from "node:util";
 
 const app = express();
 app.use(express.json());
-const scrypt =
+    const buff = await scrypt(password, salt, 64);
+    return buff.toString("hex");
+}
 
 
 
