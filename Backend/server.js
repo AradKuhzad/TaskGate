@@ -8,9 +8,9 @@ app.use(express.json());
 const scryptAsync = promisify(crypto.scrypt);
 
 async function hashPassword(password, salt) {
-    const buff = await scrypt(password, salt, 64);
+    const buff = await scryptAsync(password, salt, 64);
     return buff.toString("hex");
-}
+};
 
 
 
