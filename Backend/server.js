@@ -22,6 +22,9 @@ async function verifyPassword(password, salt, storedHash) {
     return crypto.timingSafeEqual(newBuffer, storedBuffer);
 };
 
+app.post("/register", (req, res) => {
+    const { email, password } = req.body;
+
 
 
 
