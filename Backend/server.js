@@ -16,6 +16,8 @@ async function verifyPassword(password, salt, storedHash) {
     const newHash = await hashPassword(password, salt);
     const newBuffer = Buffer.from(newHash, "hex");
     const storedBuffer = Buffer.from(storedHash, "hex");
+    if (newBuffer.length !== storedBuffer.length) {
+        return false;
 
 
 
