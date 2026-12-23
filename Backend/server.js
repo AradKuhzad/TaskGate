@@ -11,6 +11,7 @@ async function hashPassword(password, salt) {
     const buff = await scryptAsync(password, salt, 64);
     return buff.toString("hex");
 };
+async function verifyPassword(password, salt, storedHash) {
 
 
 
