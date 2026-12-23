@@ -18,6 +18,10 @@ async function verifyPassword(password, salt, storedHash) {
     const storedBuffer = Buffer.from(storedHash, "hex");
     if (newBuffer.length !== storedBuffer.length) {
         return false;
+    };
+    return crypto.timingSafeEqual(newBuffer, storedBuffer);
+};
+
 
 
 
