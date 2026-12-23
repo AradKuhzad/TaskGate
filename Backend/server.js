@@ -24,6 +24,9 @@ async function verifyPassword(password, salt, storedHash) {
 
 app.post("/register", (req, res) => {
     const { email, password } = req.body;
+    
+}); 
+
 
 
 
