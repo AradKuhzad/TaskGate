@@ -196,6 +196,9 @@ app.get("/admin/users/:id", authMiddleware, requireAdmin, (req, res) => {
 
 
 app.patch("/admin/users/:id/role", authMiddleware, requireAdmin, (req, res) => {
+    
+});
+
 app.listen(3000, () => {
     console.log("app is running on port 3000");
 });
