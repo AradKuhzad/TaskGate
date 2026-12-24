@@ -114,6 +114,9 @@ function authMiddleware(req, res, next) {
         SELECT * FROM sessions WHERE token = ?
         `).get(token);
 
+            return res.status(401).json({
+                error: "Unauthorized!"
+            });
 
 
 
