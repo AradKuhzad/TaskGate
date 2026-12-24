@@ -43,6 +43,9 @@ app.post("/register", async (req, res) => {
         }
 
          const salt = randomBytes(16).toString("hex");
+         db.prepare(`
+            INSERT INTO users (email, password_hash, salt)
+            VALUES (?, ?, ?)
     const { email, password } = req.body;
     
 }); 
