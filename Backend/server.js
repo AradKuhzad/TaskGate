@@ -82,6 +82,10 @@ app.post("/login", async (req, res) => {
         };
         const expiresAt =  new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
 
+        const token = randomBytes(32).toString("hex");
+        const sessions = db.prepare(`
+            INSERT INTO sessions (token, user_id, expires_at)
+            VALUES (?, ?, ?)
 
 
 
