@@ -68,6 +68,12 @@ app.post("/login", async (req, res) => {
         SELECT * FROM users WHERE email = ?
         `).get(email);
 
+        if (!user) {
+            return res.status(401).json({
+                error: "Invalid User"
+            });
+        }
+
 
 
 
