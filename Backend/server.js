@@ -152,6 +152,14 @@ function requireAdmin(req, res, next) {
         });
     };
 
+    next();
+};
+
+app.get("/admin", authMiddleware, requireAdmin, (req, res) => {
+    res.json({
+        message: "Welcome Admin!"
+    });
+});
 
 app.listen(3000, () => {
     console.log("app is running on port 3000");
