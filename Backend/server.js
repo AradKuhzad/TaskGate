@@ -128,7 +128,9 @@ function authMiddleware(req, res, next) {
                 error: "It has expired!"
             });
         }
-        req.user = session.user_id;
+        req.user = {
+            id: session.id,
+            email: session.email,
         next();
 
 };
