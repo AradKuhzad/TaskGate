@@ -142,6 +142,11 @@ app.get("/tasks", authMiddleware, (req, res) => {
         id: req.user.id,
         email: req.user.email,
         role: req.user.role
+    });
+});
+
+function requireAdmin(req, res, next) {
+    if (req.user.role !== "ADMIN") {
 
 app.listen(3000, () => {
     console.log("app is running on port 3000");
