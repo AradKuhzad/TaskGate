@@ -161,6 +161,11 @@ app.get("/admin", authMiddleware, requireAdmin, (req, res) => {
     });
 });
 
+app.get("/admin/users", authMiddleware, requireAdmin, (req, res) => {
+    const users = db.prepare(`
+        SELECT id, email, role FROM users
+        `).all();
+
 app.listen(3000, () => {
     console.log("app is running on port 3000");
 });
