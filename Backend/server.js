@@ -171,6 +171,9 @@ app.get("/admin/users", authMiddleware, requireAdmin, (req, res) => {
 });
 
 app.get("/admin/users/:id", authMiddleware, requireAdmin, (req, res) => {
+    const userId = Number(req.params.id);
+
+            if (!Number.isInteger(userId) || userId <= 0) {
 
 app.listen(3000, () => {
     console.log("app is running on port 3000");
