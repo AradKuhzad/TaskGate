@@ -187,6 +187,10 @@ app.get("/admin/users/:id", authMiddleware, requireAdmin, (req, res) => {
                 error: "User Not Found!"
             });
         };
+
+        res.status(200).json({
+            message: "User Found.",
+            user: user
 app.listen(3000, () => {
     console.log("app is running on port 3000");
 });
