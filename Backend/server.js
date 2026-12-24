@@ -88,6 +88,10 @@ app.post("/login", async (req, res) => {
             VALUES (?, ?, ?)
             `).run(token, user.id, expiresAt);
             res.status(200).json({
+                message: "Successed!",
+                sessions: token
+            })
+});
 
 
 
