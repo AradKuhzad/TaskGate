@@ -43,9 +43,14 @@ app.post("/register", async (req, res) => {
         }
 
          const salt = randomBytes(16).toString("hex");
+         const passwordHash = await hashPassword(password, salt);
          db.prepare(`
             INSERT INTO users (email, password_hash, salt)
             VALUES (?, ?, ?)
+            `).run(email, passwordHash, salt);
+
+         return res.status(201).json({
+              message: "User registered successfully"
     const { email, password } = req.body;
     
 }); 
