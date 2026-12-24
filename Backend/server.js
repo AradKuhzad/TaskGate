@@ -86,6 +86,8 @@ app.post("/login", async (req, res) => {
         const sessions = db.prepare(`
             INSERT INTO sessions (token, user_id, expires_at)
             VALUES (?, ?, ?)
+            `).run(token, user.id, expiresAt);
+            res.status(200).json({
 
 
 
