@@ -147,6 +147,11 @@ app.get("/tasks", authMiddleware, (req, res) => {
 
 function requireAdmin(req, res, next) {
     if (req.user.role !== "ADMIN") {
+        return res.status(403).json({
+            error: "Forbidden!"
+        });
+    };
+
 
 app.listen(3000, () => {
     console.log("app is running on port 3000");
