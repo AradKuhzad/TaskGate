@@ -37,6 +37,12 @@ app.post("/register", async (req, res) => {
         `).get(email);
 
         if (user) {
+            return res.status(409).json({
+                error: "Email already exists!"
+            });
+        }
+
+         const salt = randomBytes(16).toString("hex");
     const { email, password } = req.body;
     
 }); 
