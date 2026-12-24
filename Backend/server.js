@@ -64,6 +64,10 @@ app.post("/login", async (req, res) => {
             error: "Bad Requests!"
         });
     };
+    const user = db.prepare(`
+        SELECT * FROM users WHERE email = ?
+        `).get(email);
+
 
 
 
