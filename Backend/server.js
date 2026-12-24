@@ -74,6 +74,11 @@ app.post("/login", async (req, res) => {
             });
         }
 
+        const verifyPasslogin = await verifyPassword(password, user.salt, user.password_hash); 
+        if (!verifyPasslogin) {
+            return res.status(401).json({
+                error: "Invalid email or password!"
+            });
 
 
 
