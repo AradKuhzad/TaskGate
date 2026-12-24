@@ -61,6 +61,9 @@ app.post("/login", async (req, res) => {
         if (typeof email !== "string" || typeof password !== "string" ||
          email === "" || password === "") {
         return res.status(400).json({
+            error: "Bad Requests!"
+        });
+    };
 
 
 
