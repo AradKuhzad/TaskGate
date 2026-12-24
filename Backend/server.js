@@ -131,6 +131,8 @@ function authMiddleware(req, res, next) {
         req.user = {
             id: session.id,
             email: session.email,
+            role: session.role
+        };
         next();
 
 };
