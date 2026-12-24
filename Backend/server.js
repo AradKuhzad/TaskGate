@@ -2,6 +2,7 @@ import { db } from "../Database/database.js";
 import express from "express";
 import crypto from "node:crypto";
 import { promisify } from "node:util";
+import { randomBytes } from "node:crypto";
 
 const app = express();
 app.use(express.json());
