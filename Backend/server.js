@@ -79,6 +79,9 @@ app.post("/login", async (req, res) => {
             return res.status(401).json({
                 error: "Invalid email or password!"
             });
+        };
+        const expiresAt =  new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
+
 
 
 
