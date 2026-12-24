@@ -106,6 +106,10 @@ function authMiddleware(req, res, next) {
     if (parts.length !== 2 || parts[0] !== "Bearer" || !parts[1]) {
         return res.status(401).json({
             error: "Invalid token format!"
+        });
+    }
+    const token = parts[1];
+
 
 
 
