@@ -27,6 +27,11 @@ async function verifyPassword(password, salt, storedHash) {
          email === "" || password === "") {
         return res.status(400).json({
             error: "Bad Requests!"
+    const user = db.prepare(`
+         SELECT id FROM users WHERE email = ?
+        `).get(email);
+
+        if (user) {
     const { email, password } = req.body;
     
 }); 
