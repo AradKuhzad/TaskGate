@@ -111,7 +111,10 @@ function authMiddleware(req, res, next) {
     const token = parts[1];
 
     const session = db.prepare(`
-        SELECT * FROM sessions WHERE token = ?
+         SELECT users.id, users.email, users.role, sessions.expires_at
+         FROM sessions
+         JOIN users ON sessions.user_id = users.id
+         WHERE sessions.token = ? 
         `).get(token);
 
         if (!session) {
