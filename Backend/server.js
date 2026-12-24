@@ -128,7 +128,14 @@ function authMiddleware(req, res, next) {
         req.user = session.user_id;
         next();
 
+};
+
+app.get("/tasks", authMiddleware, (req, res) => {
+    
 });
+
+
+
 
 app.listen(3000, () => {
     console.log("app is running on port 3000");
