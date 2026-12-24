@@ -123,6 +123,10 @@ function authMiddleware(req, res, next) {
         if (Date.parse(session.expires_at) <= Date.now()) {
             return res.status(401).json({
                 error: "It has expired!"
+            });
+        }
+        req.user = session.user_id;
+        next();
 
 
 app.listen(3000, () => {
