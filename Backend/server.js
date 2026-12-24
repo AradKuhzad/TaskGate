@@ -110,6 +110,10 @@ function authMiddleware(req, res, next) {
     }
     const token = parts[1];
 
+    const session = db.prepare(`
+        SELECT * FROM sessions WHERE token = ?
+        `).get(token);
+
 
 
 
